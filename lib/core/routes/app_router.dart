@@ -15,7 +15,7 @@ abstract final class AppRouter {
   static MaterialPageRoute get mainScreen =>
       MaterialPageRoute(builder: (_) => MainTabsScreen());
 
-  static MaterialPageRoute products(Category category, Category subCategory) =>
+  static MaterialPageRoute products(Category category, Category? subCategory) =>
       MaterialPageRoute(
         builder: (_) => ProductsScreen(
           category: category,

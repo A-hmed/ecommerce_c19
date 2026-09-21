@@ -1,4 +1,5 @@
 import 'package:ecommerce_c19/core/di/di.dart';
+import 'package:ecommerce_c19/features/cart/ui/cart/cubit/cart_cubit.dart';
 import 'package:ecommerce_c19/features/commerce/ui/screens/main_tabs_screen/tabs/home/cubit/home_cubit.dart';
 import 'package:ecommerce_c19/features/commerce/ui/screens/main_tabs_screen/tabs/home/widgets/ads_section.dart';
 import 'package:ecommerce_c19/features/commerce/ui/screens/main_tabs_screen/tabs/home/widgets/categories_section.dart';
@@ -22,19 +23,22 @@ class _HomeTabState extends State<HomeTab> {
       'title': 'UP TO\n25% OFF',
       'subtitle': 'For all Headphones\n& AirPods',
       'bgColor': Color(0xFFF9C70C),
-      'imageUrl': 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',
     },
     {
       'title': 'UP TO\n30% OFF',
       'subtitle': 'On Selected Women\'s\nFashion items',
       'bgColor': Color(0xFFFFB74D),
-      'imageUrl': 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500',
     },
     {
       'title': 'SPECIAL\nOFFER',
       'subtitle': 'Latest Laptops &\nElectronics deals',
       'bgColor': Color(0xFF81D4FA),
-      'imageUrl': 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500',
     },
   ];
 

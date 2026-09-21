@@ -1,6 +1,11 @@
+import 'package:ecommerce_c19/core/di/di.dart';
 import 'package:ecommerce_c19/core/theme/colors.dart';
+import 'package:ecommerce_c19/features/cart/ui/cart/cubit/cart_cubit.dart';
+import 'package:ecommerce_c19/features/cart/ui/cart/cubit/cart_state.dart';
 import 'package:ecommerce_c19/features/commerce/domain/entity/product.dart';
+import 'package:ecommerce_c19/features/common/widgets/qty_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
@@ -25,7 +30,9 @@ class ProductCard extends StatelessWidget {
           Stack(
             children: [
               ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(13)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(13),
+                ),
                 child: product.imageCover.isNotEmpty
                     ? Image.network(
                         product.imageCover,
@@ -53,10 +60,7 @@ class ProductCard extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: Colors.white,
                     boxShadow: [
-                      BoxShadow(
-                        color: Colors.black12,
-                        blurRadius: 4,
-                      ),
+                      BoxShadow(color: Colors.black12, blurRadius: 4),
                     ],
                   ),
                   child: const Icon(
@@ -119,32 +123,58 @@ class ProductCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 2),
-                        const Icon(
-                          Icons.star,
-                          color: Colors.amber,
-                          size: 14,
-                        ),
+                        const Icon(Icons.star, color: Colors.amber, size: 14),
                       ],
-                    ),
-                    Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.primary,
-                      ),
-                      child: const Icon(
-                        Icons.add,
-                        color: AppColors.white,
-                        size: 18,
-                      ),
                     ),
                   ],
                 ),
+                buildCartAction(),
               ],
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget buildCartAction() {
+    return BlocBuilder<CartCubit, CartState>(
+      builder: (context, state) {
+        Product? cartProduct = state.isInCart(product.id);
+        var cubit = getIt<CartCubit>();
+        if (state.cartApi.isLoading && state.productIds.contains(product.id)) {
+          return QtyControlWidget(
+            qty: cartProduct?.cartQuantity.toInt() ?? 0,
+            onPlusClick: null,
+            onMinusClick: null,
+          );
+        }
+
+        if (cartProduct != null) {
+          return QtyControlWidget(
+            qty: cartProduct.cartQuantity.toInt(),
+            onPlusClick: (qty) {
+              cubit.updateCartQty(product.id, qty + 1);
+            },
+            onMinusClick: (qty) {
+              cubit.updateCartQty(product.id, qty - 1);
+            },
+          );
+        }
+        return InkWell(
+          onTap: () {
+            cubit.addToCart(product.id);
+          },
+          child: Container(
+            padding: EdgeInsets.all(4),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.primary,
+            ),
+            child: Icon(Icons.add, color: AppColors.white, size: 18),
+          ),
+        );
+      },
     );
   }
 }

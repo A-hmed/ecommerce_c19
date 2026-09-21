@@ -25,6 +25,15 @@ import '../../features/auth/domain/usecase/register_usecase.dart' as _i769;
 import '../../features/auth/ui/screens/login/cubit/login_cubit.dart' as _i413;
 import '../../features/auth/ui/screens/register/cubit/register_cubit.dart'
     as _i113;
+import '../../features/cart/data/mappers/cart_mapper.dart' as _i1002;
+import '../../features/cart/data/repository/cart_repository/cart_repository_impl.dart'
+    as _i1027;
+import '../../features/cart/data/repository/cart_repository/data_sources/cart_remote_data_source.dart'
+    as _i535;
+import '../../features/cart/data/repository/cart_repository/data_sources/cart_remote_data_source_impl.dart'
+    as _i597;
+import '../../features/cart/domain/repository/cart_repository.dart' as _i26;
+import '../../features/cart/ui/cart/cubit/cart_cubit.dart' as _i336;
 import '../../features/commerce/data/mappers/categories_mapper.dart' as _i340;
 import '../../features/commerce/data/mappers/products_mapper.dart' as _i192;
 import '../../features/commerce/data/repository/home_repository/data_soruces/home_remote_data_source/home_remote_data_source.dart'
@@ -63,9 +72,24 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i340.CategoriesMapper>(() => _i340.CategoriesMapper());
     gh.factory<_i192.ProductsMapper>(() => _i192.ProductsMapper());
     gh.singleton<_i420.SharedPrefUtils>(() => _i420.SharedPrefUtils());
+    gh.factory<_i1002.CartMapper>(
+      () => _i1002.CartMapper(gh<_i192.ProductsMapper>()),
+    );
     gh.factory<_i392.ApiServices>(() => _i392.ApiServices(gh<_i361.Dio>()));
     gh.factory<_i524.HomeRemoteDataSource>(
       () => _i403.HomeRemoteDataSourceImpl(gh<_i392.ApiServices>()),
+    );
+    gh.factory<_i535.CartRemoteDataSource>(
+      () => _i597.CartRemoteDataSourceImpl(gh<_i392.ApiServices>()),
+    );
+    gh.factory<_i26.CartRepository>(
+      () => _i1027.CartRepositoryImpl(
+        gh<_i535.CartRemoteDataSource>(),
+        gh<_i1002.CartMapper>(),
+      ),
+    );
+    gh.singleton<_i336.CartCubit>(
+      () => _i336.CartCubit(gh<_i26.CartRepository>()),
     );
     gh.factory<_i408.AuthRemoteDataSource>(
       () => _i1068.AuthRemoteDataSourceImpl(gh<_i392.ApiServices>()),

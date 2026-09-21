@@ -10,7 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductsScreen extends StatefulWidget {
   final Category category;
-  final Category subCategory;
+  final Category? subCategory;
 
   const ProductsScreen({
     super.key,
@@ -30,7 +30,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
     super.initState();
     _cubit.loadProducts(
       categoryId: widget.category.id,
-      subCategoryId: widget.subCategory.id,
+      subCategoryId: widget.subCategory?.id,
     );
   }
 
@@ -141,7 +141,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                               ElevatedButton(
                                 onPressed: () => _cubit.loadProducts(
                                   categoryId: widget.category.id,
-                                  subCategoryId: widget.subCategory.id,
+                                  subCategoryId: widget.subCategory?.id,
                                 ),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppColors.primary,
@@ -176,7 +176,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                           crossAxisCount: 2,
                           crossAxisSpacing: 16,
                           mainAxisSpacing: 16,
-                          mainAxisExtent: 240,
+                          mainAxisExtent: 260,
                         ),
                         itemBuilder: (context, index) {
                           return ProductCard(product: products[index]);

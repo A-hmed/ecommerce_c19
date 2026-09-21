@@ -1,4 +1,6 @@
+import 'package:ecommerce_c19/core/di/di.dart';
 import 'package:ecommerce_c19/core/theme/colors.dart';
+import 'package:ecommerce_c19/features/cart/ui/cart/cubit/cart_cubit.dart';
 import 'package:ecommerce_c19/features/commerce/ui/screens/main_tabs_screen/tabs/categories/categories_tab.dart';
 import 'package:ecommerce_c19/features/commerce/ui/screens/main_tabs_screen/tabs/home/home_tab.dart';
 import 'package:ecommerce_c19/features/commerce/ui/screens/main_tabs_screen/tabs/profile/profile_tab.dart';
@@ -14,6 +16,12 @@ class MainTabsScreen extends StatefulWidget {
 
 class _MainTabsScreenState extends State<MainTabsScreen> {
   int _selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    getIt<CartCubit>().getCart();
+  }
 
   final List<Widget> _tabs = const [
     HomeTab(),
