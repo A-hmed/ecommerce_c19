@@ -17,6 +17,7 @@ class QtyControlWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       decoration: BoxDecoration(
         color: onMinusClick == null ? AppColors.grey: AppColors.primary,
         borderRadius: BorderRadius.circular(20),
@@ -24,6 +25,7 @@ class QtyControlWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           _buildIconButton(
             icon: Icons.remove,

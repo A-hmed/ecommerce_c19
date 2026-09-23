@@ -1,4 +1,5 @@
 import 'package:ecommerce_c19/core/di/di.dart';
+import 'package:ecommerce_c19/core/routes/app_router.dart';
 import 'package:ecommerce_c19/core/theme/colors.dart';
 import 'package:ecommerce_c19/features/commerce/domain/entity/category.dart';
 import 'package:ecommerce_c19/features/commerce/ui/screens/main_tabs_screen/tabs/home/widgets/product_card.dart';
@@ -100,7 +101,9 @@ class _ProductsScreenState extends State<ProductsScreen> {
                     ),
                     const SizedBox(width: 16),
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(context, AppRouter.cart);
+                      },
                       icon: const Icon(
                         Icons.shopping_cart_outlined,
                         color: AppColors.primary,

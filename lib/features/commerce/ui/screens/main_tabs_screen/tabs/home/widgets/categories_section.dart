@@ -5,6 +5,7 @@ import 'package:ecommerce_c19/features/commerce/ui/screens/main_tabs_screen/tabs
 import 'package:ecommerce_c19/features/commerce/ui/screens/main_tabs_screen/tabs/home/widgets/category_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shimmer/shimmer.dart';
 
 class CategoriesSection extends StatelessWidget {
   const CategoriesSection({super.key});
@@ -18,7 +19,7 @@ class CategoriesSection extends StatelessWidget {
         } else if (state.categoriesApi.hasError) {
           return SizedBox.shrink();
         } else {
-          return const CircularProgressIndicator();
+          return const CategoriesSectionShimmer();
         }
       },
     );
@@ -48,7 +49,7 @@ class CategoriesSection extends StatelessWidget {
       ),
       const SizedBox(height: 8),
       SizedBox(
-        height: 210,
+        height: 230,
         child: GridView.builder(
           scrollDirection: Axis.horizontal,
           itemCount: categories.length,
@@ -65,4 +66,62 @@ class CategoriesSection extends StatelessWidget {
       ),
     ],
   );
+}
+
+class CategoriesSectionShimmer extends StatelessWidget {
+  const CategoriesSectionShimmer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Shimmer.fromColors(
+      baseColor: Colors.grey.shade300,
+      highlightColor: Colors.grey.shade100,
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(height: 18, width: 90,color: Colors.white),
+              Container(height: 18, width: 80,color: Colors.white),
+            ],
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 230,
+            child: GridView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount: 18,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 12,
+                childAspectRatio: 1.15,
+              ),
+              itemBuilder: (context, index) {
+                return Column(
+                  children: [
+                    Container(
+                      width: 65,
+                      height: 65,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                          color: Colors.white
+                      ),
+                      child: ClipOval(
+                        child: Container(
+                        color: Colors.white
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Container(height: 18, width: 65, color: Colors.white),
+                  ],
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

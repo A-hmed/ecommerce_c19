@@ -16,8 +16,6 @@ class HomeTab extends StatefulWidget {
 }
 
 class _HomeTabState extends State<HomeTab> {
-  final _cubit = getIt<HomeCubit>();
-
   static const List<Map<String, dynamic>> _mockAds = [
     {
       'title': 'UP TO\n25% OFF',
@@ -45,29 +43,26 @@ class _HomeTabState extends State<HomeTab> {
   @override
   void initState() {
     super.initState();
-    _cubit.loadHomeData();
+    BlocProvider.of<HomeCubit>(context).loadHomeData();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => _cubit,
-      child: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const HomeHeader(),
-              const SizedBox(height: 20),
-              const AdsSection(ads: _mockAds),
-              const SizedBox(height: 24),
-              CategoriesSection(),
-              const SizedBox(height: 24),
-              ProductsSection(),
-              const SizedBox(height: 20),
-            ],
-          ),
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const HomeHeader(),
+            const SizedBox(height: 20),
+            const AdsSection(ads: _mockAds),
+            const SizedBox(height: 24),
+            CategoriesSection(),
+            const SizedBox(height: 24),
+            ProductsSection(),
+            const SizedBox(height: 20),
+          ],
         ),
       ),
     );
