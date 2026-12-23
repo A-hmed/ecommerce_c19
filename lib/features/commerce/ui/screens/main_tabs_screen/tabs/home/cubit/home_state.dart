@@ -1,6 +1,7 @@
 import 'package:ecommerce_c19/features/commerce/domain/entity/category.dart';
 import 'package:ecommerce_c19/features/commerce/domain/entity/product.dart';
 import 'package:ecommerce_c19/features/common/utils/resource.dart';
+import 'package:flutter/cupertino.dart';
 
 class HomeState {
   Resource<List<Category>> categoriesApi;

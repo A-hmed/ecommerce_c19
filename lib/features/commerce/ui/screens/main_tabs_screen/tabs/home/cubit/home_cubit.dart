@@ -20,6 +20,8 @@ class HomeCubit extends Cubit<HomeState> {
 
   Future<void> loadCategories() async {
     emit(state.copyWith(categoriesApi: Resource.loading()));
+    // emit(HomeState(categoriesApi: Resource.loading(), productsApi: productsApi));
+
     var apiResult = await _getCategoriesUseCase();
     if (apiResult.isSuccess) {
       emit(state.copyWith(categoriesApi: Resource.success(data: apiResult.getData())));

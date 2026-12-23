@@ -11,6 +11,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ecommerce_c19/main.dart';
 
 void main() {
+  Image.
+
+
+
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
     await tester.pumpWidget(const MyApp());

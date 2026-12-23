@@ -12,6 +12,7 @@ class CategoriesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Column(mainAxisAlignment: MainAxisAlignment.start,)
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
         if (state.categoriesApi.isSuccess) {

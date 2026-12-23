@@ -12,9 +12,14 @@ class ProductsState {
 
   ProductsState copyWith({
     Resource<List<Product>>? productsApi,
-  }) {
+  })
+  {
     return ProductsState(
       productsApi: productsApi ?? this.productsApi,
     );
   }
 }
+// x(){
+//   ProductsState(productsApi: Resource.initial()).copyWith(); //=> ProductsState(productsApi: Resource.initial())
+// }
+

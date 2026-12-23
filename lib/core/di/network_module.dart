@@ -25,6 +25,7 @@ abstract class NetworkModule {
   }
 }
 
+
 class AuthInterceptor extends Interceptor {
   @override
   void onRequest(
